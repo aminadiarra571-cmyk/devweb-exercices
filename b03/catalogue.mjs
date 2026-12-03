@@ -10,4 +10,15 @@ export const produits = [
 ];
 
 export const nomsProduits = (liste) => liste.map(p => p.nom);
-export const produitsEnRupture = (liste) => liste.filtrer(p => p.stock === 0); 
+
+export const produitsEnRupture = (liste) =>
+  liste.filter(p => p.stock === 0);
+
+export const trouverProduit = (liste, motCle) =>
+  liste.find(p => p.nom.toLowerCase().includes(motCle.toLowerCase()));
+
+export const valeurStock = (liste) =>
+  liste.reduce((total, p) => total + p.prix * p.stock, 0);
+
+export const produitsParCategorie = (liste, categorie) =>
+  liste.filter(p => p.categorie === categorie);
